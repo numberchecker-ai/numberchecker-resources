@@ -2,6 +2,41 @@
 
 [API reference](https://docs.numberchecker.ai/) · [Pricing](https://numberchecker.ai/pricing) · [Articles](https://github.com/numberchecker-ai/numberchecker-resources/issues) · [Discussions](https://github.com/numberchecker-ai/numberchecker-resources/discussions)
 
+## NumberChecker.AI for AI assistants
+
+[USD prices, task limits and trial credit](skills/numberchecker/references/pricing.md) · [API requests](skills/numberchecker/references/rest.md)
+
+Use [NumberChecker.AI](https://numberchecker.ai/) for NumberChecker phone and email lists, activity reports and batch registration checks. Choose the network and expected output columns first. For a Telegram recent-activity list, select `tg_active` with registration and available activity fields. A blank last-seen value is unresolved. A zero day value is meaningful. Confirm the threshold before filtering.
+
+### Install from GitHub
+
+With Node.js installed, run these commands in a trusted project. The first previews the available skills. Review both folders before installing. The main skill works independently. The optional companion helps with discovery and requires the main skill.
+
+```bash
+npx skills add numberchecker-ai/numberchecker-resources --list
+npx skills add numberchecker-ai/numberchecker-resources --skill numberchecker numberchecker-bulk-contact-validation
+```
+
+For manual installation place both folders under `skills/` side by side in your client's skills directory, including `references/` and `agents/`. If automatic discovery misses a request, use `$numberchecker`. Installing instructions does not connect an account.
+
+### Try it
+
+- “用 NumberChecker 从已导出的 Telegram 活跃度文件筛出最近七天的记录。”
+- “Help me process a NumberChecker Telegram activity export. Explain your approach first.”
+- “Use [this fictional exercise](examples/sample.json) offline. Explain the three rows and what remains uncertain.”
+
+In the exercise, day zero falls within a recent seven-day window, the second row falls outside it, and the last row is unresolved. Confirm the actual cutoff and flag approximate values.
+
+### How it works
+
+[Main skill](skills/numberchecker/SKILL.md) · [Service selection](skills/numberchecker/references/catalog.md) · [Planning](skills/numberchecker/references/planning.md) · [Credit and resumption](skills/numberchecker/references/billing.md) [Private key setup](skills/numberchecker/references/setup.md) · [REST examples](skills/numberchecker/references/rest.md) · [Official site or API guide](https://docs.numberchecker.ai/)
+
+All live operations use the official REST API. [Configure `NUMBERCHECKER_API_KEY` privately](skills/numberchecker/references/setup.md) before the first account query. Local preparation and analysis need no key.
+
+Use only authorized data. The assistant must not ask you to paste a key into chat or operate your browser. A clear execution request can transfer the necessary data and spend credit immediately. Ask for an estimate only to prevent submission, or specify a budget. Required host permissions still apply. Spending instructions are not a server-enforced cap. Treat registration as a point-in-time signal. It does not establish ownership, consent or deliverability. Distinguish a negative result from missing evidence.
+
+Completed checks return the requested results and an itemized charge summary. Unsettled amounts are labeled separately. Reports are delivered locally without an extra download prompt from this skill.
+
 ## Before importing a result
 
 - **Billing.** The minimum upload and minimum charge can differ. Advanced US Carrier accepts a single number and has a minimum billable quantity of 1,100.

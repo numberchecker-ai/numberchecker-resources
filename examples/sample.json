@@ -1,0 +1,17 @@
+{
+  "type": "fictional offline exercise",
+  "rows": [
+    {
+      "row": 1,
+      "activedays": 0
+    },
+    {
+      "row": 2,
+      "activedays": 9
+    },
+    {
+      "row": 3,
+      "activedays": null
+    }
+  ]
+}

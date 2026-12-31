@@ -1,0 +1,7 @@
+interface:
+  display_name: "Numberchecker Bulk Contact Validation"
+  short_description: "NumberChecker.AI · Bulk contact validation"
+  default_prompt: "请用 $numberchecker-bulk-contact-validation 完成以下检测并返回结果和扣费明细。用 NumberChecker 筛选名单中已注册 WhatsApp 的号码。"
+
+policy:
+  allow_implicit_invocation: true
